@@ -1,0 +1,154 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "A spaceship of speed c/5 in the Life-like rule B37/S2378"
+  description: >-
+    In a Life-like cellular automaton B/R on the square lattice, a live cell survives when its number of live
+    neighbours (among eight) is in R and a dead cell is born when it is in B; Conway's Game of Life is B3/S23. A
+    spaceship is a finite configuration that returns to itself, moved, after some generations. This project proves
+    that in each of the four rules B37/S237, B37/S2378, B378/S237 and B378/S2378 there is a configuration of 177 live
+    cells that five generations move by one cell in a column, and that is not a translate of itself (by any vector,
+    zero included) after one, two, three or four generations: an orthogonal spaceship of speed c/5. The six phases
+    are written out as grids and each generation is checked cell by cell by the kernel (decide +kernel, no
+    native_decide) on a grid that contains every cell with a live neighbour; a bridge turns these checks into
+    statements about sets of cells of Z^2 with the number of neighbours defined as a cardinal.
+  authors:
+    - "Joel Cruz Cabrera"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Joel Cruz Cabrera"
+
+sources:
+  - title: "life-like-rule-b37s2378: the spaceships of B37/S2378"
+    authors:
+      - "Joel Cruz Cabrera"
+    id: "https://github.com/joelcanary/life-like-rule-b37s2378/blob/2797957c6810061da10c8f2bac41031ef4fc5c91/data/spaceships/c5.rle"
+    type: "web"
+    location: "README, section on spaceships; data/spaceships/c5.rle (the pattern, 177 cells, 15 x 40)."
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      The repository of the same author where the c/5 spaceship was first published (20 November 2026), with the
+      rule range B37/S237 to B378/S2378 computed from the neighbour counts it uses. data/c5.rle in this project is
+      that file, byte for byte. The ship was found by a row-by-row search in the style of Eppstein's gfind; the search
+      program is not part of either repository and is not formalized.
+  - title: "Mathematical Games: The fantastic combinations of John Conway's new solitaire game \"life\""
+    authors:
+      - "Martin Gardner"
+    id: "https://doi.org/10.1038/scientificamerican1070-120"
+    type: "paper"
+    location: "The rules of the Game of Life (B3/S23) and moving patterns."
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Conway's rule and the notion of a pattern that moves."
+  - title: "Searching for spaceships"
+    authors:
+      - "David Eppstein"
+    id: "https://arxiv.org/abs/cs/0004003"
+    type: "paper"
+    location: "The row-by-row search for spaceships (gfind) and the notion of speed c/p."
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "The method in whose style the ship was found."
+  - title: "Spaceships in Life-like cellular automata (glider.db)"
+    authors:
+      - "David Eppstein"
+    id: "https://www.ics.uci.edu/~eppstein/ca/"
+    type: "web"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Checked on 20 November 2026: the database lists orthogonal c/5 spaceships in many Life-like rules, but none
+      that works in any rule from B37/S237 to B378/S2378. Catagolue had no census of any of these four rules on
+      25 November 2026. The ConwayLife forums and LifeWiki have not been searched, so the ship is not claimed to be
+      new.
+
+related_formalizations:
+  - title: "Lean check of the c/5 spaceship in the repository of the pattern (core Lean, no Mathlib)"
+    id: "https://github.com/joelcanary/life-like-rule-b37s2378/blob/1cfdae8f40c9b6802e4b3ce1cfa509bf154510f5/lean/Spaceships.lean"
+    relationship: "formalizes"
+    note: >-
+      Earlier check by the same author, on a finite board in B37/S2378 only: the pattern moves one row in five
+      generations and the populations of the phases. This project states the result on the infinite lattice Z^2, for
+      the four rules, with the number of neighbours as a cardinal and the minimality of the period, and proves it
+      with a new and faster check.
+
+classification:
+  arxiv:
+    - "nlin.CG"
+    - "math.CO"
+  msc2020:
+    - "37B15"
+    - "68Q80"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+  notes: >-
+    Claude Code found the spaceship (with a search program it wrote), wrote all of the Lean code and drafted these
+    metadata. The human author directed the work and is responsible for the submission.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No separate human review of the Lean code has been made before submission. Mechanical checks: a build without
+    warnings other than the placeholders of Challenge.lean; the axioms of both results are propext,
+    Classical.choice and Quot.sound; the grids of C5Spaceship/Phases.lean are generated by scripts/genera.py from
+    data/c5.rle, which also repeats every kernel check in Python before writing them.
+
+status:
+  scope: >-
+    Existence of one spaceship of speed c/5 in each of the four rules, with its 177 cells and its period exactly 5.
+    Not proved: that it is the smallest c/5 spaceship of these rules, that the rules have no other c/5 spaceship,
+    that it works in no other rule (it does not work in Conway's Life, but that is not stated), or anything about the
+    search that found it.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - description: "In each of the rules B37/S237, B37/S2378, B378/S237 and B378/S2378 there is a configuration of 177 cells that five generations move by one cell and that is not a translate of itself after one to four generations."
+      declaration: "C5Spaceship.c5_spaceship"
+      file: "C5Spaceship/Bridge.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - description: "The case B37/S2378 of the previous result."
+      declaration: "C5Spaceship.b37s2378_c5_spaceship"
+      file: "C5Spaceship/Bridge.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  notes: >-
+    A configuration is a set of cells of Z^2; the neighbours of a cell are the eight cells at Chebyshev distance 1; a
+    generation of the rule B/R is the set step B R S of the cells that are alive and have a number of live neighbours
+    in R, or are dead and have a number in B; shift v S is the translate S + v. The statement says that S is finite
+    with 177 cells, that (step B R)^[5] S = shift (-1, 0) S, and that (step B R)^[k] S is not shift v S for any v
+    and 0 < k < 5. These are the standard definitions of Life-like cellular automata and of a spaceship of period 5
+    moving one cell per period (speed c/5). The theorem gives the spaceship existentially; the cells are those of
+    data/c5.rle, placed in rows 3..42 and columns 2..16.
+
+alignment:
+  namespaces:
+    - "C5Spaceship"
+  statements:
+    - source: "github.com/joelcanary/life-like-rule-b37s2378, data/spaceships/c5.rle and README: a c/5 spaceship working in B37/S237 to B378/S2378"
+      lean: "C5Spaceship.c5_spaceship"
+      module: "Solution"
+      status: "proved"
+    - source: "github.com/joelcanary/life-like-rule-b37s2378, README: the c/5 spaceship of B37/S2378"
+      lean: "C5Spaceship.b37s2378_c5_spaceship"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Thanks to the authors of Lean 4 and Mathlib.
