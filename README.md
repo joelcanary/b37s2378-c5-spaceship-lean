@@ -14,6 +14,9 @@ cells.
 
 Both use only the axioms `propext`, `Classical.choice` and `Quot.sound`; there is no `native_decide`.
 
+Registered in Palomar as [PALOMAR-2026-12-08-000058](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000058)
+(commit `b9b6c7c`, Lean and Mathlib 4.35.0).
+
 ## The pattern
 
 [`data/c5.rle`](data/c5.rle), 15 × 40, mirror-symmetric:
