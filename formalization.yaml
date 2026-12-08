@@ -43,7 +43,7 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: "Conway's rule and the notion of a pattern that moves."
-  - title: "Searching for spaceships"
+  - title: "Searching for Spaceships"
     authors:
       - "David Eppstein"
     id: "https://arxiv.org/abs/cs/0004003"
