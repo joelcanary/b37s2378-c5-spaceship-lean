@@ -53,8 +53,12 @@ differ from 177.
   [Eppstein's gfind](https://arxiv.org/abs/cs/0004003); the search is not part of this project.
 * [David Eppstein's database of Life-like spaceships](https://www.ics.uci.edu/~eppstein/ca/) (`glider.db`, checked on
   20 November 2026) has orthogonal c/5 ships in many rules, but none that works in any rule from B37/S237 to B378/S2378.
-  Catagolue had no census of any of these four rules on 25 November 2026. We have not checked the ConwayLife forums or LifeWiki, so we
-  do not call the ship new: if you know of an earlier one, please open an issue.
+  Catagolue had no census of any of these four rules on 25 November or on 9 December 2026.
+* **There is an earlier c/5 ship in these four rules.** [Kermit](https://conwaylife.com/wiki/Kermit), 76 cells, 23 × 15, was found
+  by Frank Everdij with qfind and [posted on the ConwayLife forums](https://conwaylife.com/forums/viewtopic.php?p=141177#p141177)
+  on 3 February 2022. LifeWiki gives its rule range as B3/S23 – B378/S2378, so it works in Conway's Life and in all four rules
+  here (we reran it in each). The 177-cell ship of this project is a different, larger one, and it is not the first c/5 ship of
+  B37/S2378: what this project adds is the proof in Lean, not the existence of a c/5 ship.
 
 ## Definitions
 
